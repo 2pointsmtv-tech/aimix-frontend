@@ -41,31 +41,41 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.04em;}
 .logo svg{width:30px;height:22px;}
 .logo small{font-weight:500;font-size:11px;color:var(--t3);margin-left:6px;letter-spacing:0;}
-/* MOBILE: the deck is desktop-only; phones get a landing page that collects the email (html.mob set by the inline script right after <body>) */
-#mob{display:none;position:fixed;inset:0;z-index:500;background:radial-gradient(120% 60% at 50% -10%,#2b2b2b 0%,var(--bg) 55%);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+/* MOBILE: the deck is desktop-only; phones get a landing page in the 2 Points Sound house style (copilotmix.com / MirrorVox):
+   near-black navy, Inter, mono eyebrows in blue, white pill buttons, thin-line cards. html.mob is set by the inline script right after <body>. */
+#mob{--ink:#05080d;--txt:#e9edf4;--dim:#8a95a8;--faint:#5d6778;--ln:rgba(140,170,220,.16);--blue:#7fa8ff;--glow:rgba(90,130,220,.22);display:none;position:fixed;inset:0;z-index:500;background:var(--ink);color:var(--txt);overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:'Inter',system-ui,sans-serif;letter-spacing:-.015em;font-size:14px;}
 html.mob #mob{display:block;}html.mob body{overflow:hidden;}
-.mob-in{max-width:460px;margin:0 auto;padding:28px 22px 40px;display:flex;flex-direction:column;gap:18px;}
-.mob-brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:13px;}
-.mob-brand svg{width:30px;height:22px;}.mob-brand small{display:block;font-weight:500;letter-spacing:.02em;font-size:11px;color:var(--t2);margin-top:2px;}
-.mob-wave{display:flex;align-items:center;gap:2px;height:84px;margin:6px 0 2px;padding:0 2px;border-radius:10px;background:var(--s1);border:1px solid var(--line);overflow:hidden;}
-.mob-wave i{flex:1;border-radius:2px;background:var(--p);min-width:1px;}.mob-wave i.g{background:var(--green);}.mob-wave i.y{background:var(--cC);}.mob-wave i.k{background:var(--fx);}
-.mob-tags{display:flex;gap:6px;font-size:10px;letter-spacing:.08em;color:var(--t2);}.mob-tags span{flex:1;text-align:center;}.mob-tags span.g{color:var(--green);}
-.mob-in h1{font-size:30px;line-height:1.08;letter-spacing:-.02em;margin:6px 0 0;font-weight:800;}
-.mob-in h1 em{font-style:normal;background:linear-gradient(90deg,#9ec1f5,#22c55e);-webkit-background-clip:text;background-clip:text;color:transparent;}
-.mob-lead{font-size:15px;line-height:1.5;color:var(--t2);margin:0;}
-.mob-card{background:var(--s2);border:1px solid var(--line2);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);}
-.mob-card b{font-size:15px;}.mob-card p{margin:0;font-size:13.5px;line-height:1.5;color:var(--t2);}
-.mob-card form{display:flex;flex-direction:column;gap:8px;}
-.mob-card input{font:inherit;font-size:16px;padding:14px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--s1);color:var(--t1);outline:none;}
-.mob-card input:focus{border-color:var(--p);box-shadow:0 0 0 3px var(--pg);}
-.mob-card .btn-primary{padding:14px;font-size:15px;border-radius:10px;}
-.mob-ok{font-size:14px;color:var(--green);line-height:1.5;}
-.mob-copy{background:none;border:0;color:var(--t2);font-size:12.5px;text-decoration:underline;text-underline-offset:3px;padding:2px;cursor:pointer;align-self:flex-start;}
-.mob-feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.mob-feats li{font-size:12.5px;line-height:1.35;color:var(--t2);padding:10px 12px;border-radius:10px;background:var(--s1);border:1px solid var(--line);}
-.mob-feats li b{display:block;color:var(--t1);font-size:13px;margin-bottom:2px;}
-.mob-social{display:flex;gap:8px;}.mob-social a{flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid var(--line2);background:var(--s1);color:var(--t1);text-decoration:none;font-weight:600;font-size:13px;}
-.mob-foot{font-size:11.5px;color:var(--t3);text-align:center;line-height:1.7;}.mob-foot a{color:var(--t2);text-decoration:none;}
+#mob .mono{font-family:'JetBrains Mono',monospace;letter-spacing:.22em;font-weight:500;}
+.mob-hero{position:relative;text-align:center;padding:58px 22px 30px;overflow:hidden;}
+.mob-hero::before{content:'';position:absolute;inset:-40% -30% auto;height:120%;pointer-events:none;background:radial-gradient(55% 60% at 50% 20%,var(--glow),rgba(0,0,0,0));}
+.mob-ring{position:absolute;border:1px solid var(--ln);border-radius:50%;pointer-events:none;}.mob-ring.r1{width:520px;height:520px;right:-250px;top:-210px;}.mob-ring.r2{width:780px;height:780px;right:-390px;top:-340px;}
+.mob-in{position:relative;max-width:460px;margin:0 auto;}
+.mob-wordmark{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;letter-spacing:.34em;padding-left:.34em;}.mob-wordmark span{color:var(--blue);font-weight:400;}
+.mob-by{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--dim);margin-top:8px;padding-left:.3em;}
+#mob h1{font-size:clamp(34px,10.5vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.06;margin:42px 0 16px;}
+#mob h1 em{font-style:normal;background:linear-gradient(90deg,#9db9ff,#7fd6ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.mob-sub{color:var(--dim);font-size:16px;line-height:1.6;margin:0 auto 28px;}.mob-sub b{color:var(--txt);font-weight:600;}
+.mob-kick{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.22em;font-weight:500;color:var(--blue);line-height:1.7;margin:0 0 14px;}
+#mob form{display:flex;flex-direction:column;gap:10px;margin:0;}
+#mob input{background:rgba(255,255,255,.04);border:1px solid var(--ln);border-radius:9999px;color:#fff;font:inherit;font-size:16px;padding:15px 20px;outline:none;text-align:center;letter-spacing:0;}#mob input:focus{border-color:var(--blue);}
+.mob-btn{display:block;width:100%;background:#fff;color:#0b1020;border:0;border-radius:9999px;font:inherit;font-size:15px;font-weight:700;padding:16px 20px;cursor:pointer;letter-spacing:-.01em;}
+.mob-btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue);margin-top:10px;}.mob-btn:disabled{opacity:.6;}
+.mob-ok{color:#8fe6b0;font-size:14px;line-height:1.55;margin:6px 0 2px;}
+.mob-fine{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--faint);line-height:1.9;margin:18px 0 10px;}
+.mob-note{font-size:12.5px;color:var(--dim);line-height:1.6;margin:0;}
+.mob-shot{padding:40px 22px 0;position:relative;}.mob-shot img{width:100%;display:block;border-radius:14px;border:1px solid var(--ln);box-shadow:0 30px 90px rgba(20,40,90,.45),0 6px 24px rgba(0,0,0,.6);}
+.mob-shot::after{content:'';position:absolute;inset:auto 10% -60px;height:120px;pointer-events:none;background:radial-gradient(50% 100% at 50% 0%,var(--glow),rgba(0,0,0,0));}
+.mob-sect{position:relative;text-align:center;padding:68px 22px 0;max-width:500px;margin:0 auto;}
+#mob h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 28px;line-height:1.15;}
+.mob-steps{display:grid;gap:14px;text-align:left;}
+.mob-step{border:1px solid var(--ln);border-radius:16px;padding:22px 20px;background:rgba(255,255,255,.015);}
+.mob-step .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue);letter-spacing:.2em;}.mob-step h3{font-size:17px;font-weight:600;margin:10px 0 8px;letter-spacing:-.01em;}.mob-step p{color:var(--dim);font-size:14px;line-height:1.6;margin:0;}.mob-step b{color:var(--txt);font-weight:600;}
+.mob-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;}
+.mob-chips span{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);border-radius:9999px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.18em;color:var(--txt);}.mob-chips i{width:7px;height:7px;border-radius:50%;}
+.mob-cta2{padding-top:80px;}.mob-cta2::before{content:'';position:absolute;inset:0 -30% auto;height:100%;pointer-events:none;background:radial-gradient(50% 60% at 50% 60%,var(--glow),rgba(0,0,0,0));}
+.mob-cta2>*{position:relative;}
+.mob-social{display:flex;gap:10px;margin-top:12px;}.mob-social a{flex:1;text-align:center;padding:14px;border-radius:9999px;border:1px solid var(--ln);color:var(--txt);text-decoration:none;font-weight:600;font-size:14px;}
+.mob-foot{padding:70px 22px 40px;text-align:center;font-size:11.5px;color:var(--faint);line-height:1.9;}.mob-foot a{color:var(--blue);text-decoration:none;margin:0 4px;}.mob-foot b{color:var(--dim);}.mob-foot a.dim{color:var(--faint);text-decoration:underline;text-underline-offset:3px;}
 @media (max-width:760px){.logo small{display:none;}}
 .navtabs{display:flex;background:transparent;border:none;border-radius:0;padding:0;margin:0 auto;gap:2px;}
 .navtabs button{display:flex;align-items:center;gap:8px;background:transparent;border:none;border-bottom:2px solid transparent;padding:12px 16px 10px;border-radius:0;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--t2);cursor:pointer;}
@@ -356,28 +366,38 @@ table.lt td.key{color:#67e8f9;font-family:'JetBrains Mono',monospace;}
 </head>
 <body>
 <div id="mob">
-  <div class="mob-in">
-    <div class="mob-brand"><svg viewBox="0 0 30 22" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11h5l3-8 4 16 4-12 3 6 3-2h4"/></svg><div>EXTEND THE MIX<small>by 2 Points Sound</small></div></div>
-    <div class="mob-wave" id="mobWave"></div>
-    <div class="mob-tags"><span class="g">+16 BARS</span><span>YOUR SONG</span><span class="g">+16 BARS</span></div>
-    <h1>Turn any song into a <em>DJ‑ready extended mix.</em></h1>
-    <p class="mob-lead">Drop a track. It finds the BPM and the grid, adds tempo-matched drums before and after with transition FX, and gives you a lossless file with your cover art and tags intact. Free.</p>
-    <div class="mob-card">
-      <b>Heads up: this only works on desktop.</b>
-      <p>The whole audio engine runs in your laptop's browser. What's your email? We'll send you the link so next time you're making DJ edits you can come back to it.</p>
-      <form id="mobForm" onsubmit="return mobSend(event)"><input type="email" id="mobEmail" placeholder="you@email.com" autocomplete="email" required><button class="btn btn-primary" id="mobBtn" type="submit">Send me the link</button></form>
-      <div class="mob-ok" id="mobOk" style="display:none">Sent. Check your inbox (promo tab too). See you on the laptop.</div>
-      <button class="mob-copy" type="button" onclick="mobCopy(this)">or copy the link: extendthemix.com</button>
+  <div class="mob-hero"><i class="mob-ring r1"></i><i class="mob-ring r2"></i>
+    <div class="mob-in">
+      <div class="mob-wordmark"><b>EXTEND</b> <span>THE MIX</span></div>
+      <div class="mob-by">2 POINTS SOUND</div>
+      <h1>Drop a song.<br><em>Get it DJ‑ready.</em></h1>
+      <p class="mob-sub"><b>16 bars of tempo‑matched drums before and after any track</b>, transition FX on the drop, the song's own hook looped under them, cover art and tags kept. <b>Free, in your browser.</b></p>
+      <div class="mob-kick">★ DESKTOP ONLY — THE AUDIO ENGINE RUNS IN YOUR LAPTOP'S BROWSER</div>
+      <form id="mobForm" onsubmit="return mobSend(event)"><input type="email" id="mobEmail" placeholder="you@email.com" autocomplete="email" required><button class="mob-btn" id="mobBtn" type="submit">Send me the link</button></form>
+      <div class="mob-ok" id="mobOk" style="display:none">✓ Link sent. Open that email on your laptop and you're one drop away.</div>
+      <button class="mob-btn ghost" type="button" onclick="mobCopy(this)">Copy the link</button>
+      <div class="mob-fine">FREE · NO DOWNLOAD · CHROME, SAFARI &amp; EDGE · LOSSLESS AIFF / WAV</div>
+      <p class="mob-note">What's your email? We'll send you the link so next time you're making DJ edits you can come back to it.</p>
     </div>
-    <ul class="mob-feats">
-      <li><b>8 drum styles × 4 grooves</b>House, tech, trap, boom bap and more, matched to your tempo.</li>
-      <li><b>Transition FX</b>Risers, snare builds, filter sweeps and reverse cymbals on every drop.</li>
-      <li><b>Melody bed</b>Your song's own hook looped under the intro and outro drums.</li>
-      <li><b>DJ-ready export</b>Lossless AIFF or WAV, cover art, BPM and key, ready for rekordbox or Serato.</li>
-    </ul>
-    <div class="mob-social"><a href="https://open.spotify.com/artist/14yQ0oXuMJ4Fp00AfTqjmw" target="_blank" rel="noopener" onclick="mfb('Lead',{content_name:'extendo_mobile_spotify',content_category:'extendo'})">Spotify</a><a href="https://www.instagram.com/2points_tv/" target="_blank" rel="noopener" onclick="mfb('Lead',{content_name:'extendo_mobile_instagram',content_category:'extendo'})">Instagram</a></div>
-    <div class="mob-foot"><a href="mailto:support@2pointsmusic.com">support@2pointsmusic.com</a> · 2 Points Sound<br><a href="#" onclick="mobDesktop();return false">On a tablet with a keyboard? Open the full tool anyway</a></div>
   </div>
+  <div class="mob-shot"><img src="extendo-deck.jpg" alt="The Extend The Mix deck: original and extended waveforms with the beat grid" onerror="this.parentNode.style.display='none'"></div>
+  <section class="mob-sect">
+    <div class="mob-kick">HOW IT WORKS</div>
+    <h2>A DJ edit in three moves.</h2>
+    <div class="mob-steps">
+      <div class="mob-step"><div class="n">01</div><h3>Drop the track</h3><p>BPM, beat grid and key are detected on your device in a few seconds. Check it with the click, fix the grid by hand if a track needs it.</p></div>
+      <div class="mob-step"><div class="n">02</div><h3>Pick the drums</h3><p><b>8 styles × 4 grooves</b>, 8, 16 or 32 bars in and out. Risers, snare builds and filter sweeps on the drop. Your hook looped under the drums.</p></div>
+      <div class="mob-step"><div class="n">03</div><h3>Download</h3><p>Lossless AIFF or WAV with your <b>cover art, BPM and key</b>, titled (Extended Mix). Straight into rekordbox or Serato.</p></div>
+    </div>
+    <div class="mob-chips"><span><i style="background:#22c55e"></i>HOUSE</span><span><i style="background:#7fa8ff"></i>TECHNO</span><span><i style="background:#ffb3a6"></i>HIP‑HOP</span><span><i style="background:#e879f9"></i>TRAP</span><span><i style="background:#eab308"></i>REGGAETÓN</span><span><i style="background:#7fd6ff"></i>AFROBEATS</span><span><i style="background:#8fe6b0"></i>AMAPIANO</span><span><i style="background:#f97316"></i>BREAKBEAT</span></div>
+  </section>
+  <section class="mob-sect mob-cta2">
+    <div class="mob-kick">FREE · 16 OR 32 BARS · REKORDBOX READY</div>
+    <h2>Your edits, ready for the booth.</h2>
+    <button class="mob-btn" type="button" onclick="mobFocus()">Email me the link</button>
+    <div class="mob-social"><a href="https://open.spotify.com/artist/14yQ0oXuMJ4Fp00AfTqjmw" target="_blank" rel="noopener" onclick="mfb('Lead',{content_name:'extendo_mobile_spotify',content_category:'extendo'})">Spotify</a><a href="https://www.instagram.com/2points_tv/" target="_blank" rel="noopener" onclick="mfb('Lead',{content_name:'extendo_mobile_instagram',content_category:'extendo'})">Instagram</a></div>
+  </section>
+  <div class="mob-foot">From the makers of <a href="https://copilotmix.com">Copilot</a> and <a href="https://aimixingmastering.com">AIMix</a> — <b>2 Points Sound</b>.<br><a href="https://copilotmix.com/privacy.html">Privacy</a> · <a href="https://copilotmix.com/terms.html">Terms</a> · <a href="mailto:support@2pointsmusic.com">support@2pointsmusic.com</a><br><a href="#" class="dim" onclick="mobDesktop();return false">On a tablet with a keyboard? Open the full tool anyway</a></div>
 </div>
 <script>
 // Decide before first paint: phones (and small tablets in portrait) get the landing page, everything else the deck.
@@ -1134,10 +1154,10 @@ function mobSend(e){e.preventDefault();var em=$('mobEmail').value.trim();if(!em)
   addLead(em,'','extendo-mobile-lead');addLead(em,'','extendo-lead');mfb('Lead',{content_name:'extendo_mobile_lead',content_category:'extendo'});
   try{localStorage.setItem('extendo_mobile_sent',em);}catch(x){}
   setTimeout(function(){$('mobForm').style.display='none';$('mobOk').style.display='';},500);return false;}
-function mobCopy(b){var url='https://extendthemix.com';var done=function(){b.textContent='Copied: extendthemix.com';};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,done);else done();}
+function mobCopy(b){var url='https://extendthemix.com';var done=function(){b.textContent='✓ Copied extendthemix.com';};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,done);else done();}
 function mobDesktop(){try{localStorage.setItem('extendo_desktop','1');}catch(e){}location.reload();}
-if(MOBILE){(function(){var w=$('mobWave'),n=72,h='';for(var i=0;i<n;i++){var g=i<16||i>=n-16,t=i/n,amp=g?0.35+0.3*Math.abs(Math.sin(i*1.7)):0.45+0.5*Math.abs(Math.sin(i*2.3)+0.4*Math.sin(i*0.7))/1.4,cls=g?'g':(i%11===0?'k':(i%7===0?'y':''));h+='<i class="'+cls+'" style="height:'+Math.round(Math.min(1,amp)*100)+'%"></i>';}w.innerHTML=h;
-  try{if(localStorage.getItem('extendo_mobile_sent')){$('mobForm').style.display='none';$('mobOk').style.display='';}}catch(e){}})();}
+function mobFocus(){$('mob').scrollTo({top:0,behavior:'smooth'});setTimeout(function(){var e=$('mobEmail');if(e&&$('mobForm').style.display!=='none')e.focus();},500);}
+if(MOBILE){try{if(localStorage.getItem('extendo_mobile_sent')){$('mobForm').style.display='none';$('mobOk').style.display='';}}catch(e){}}
 
 function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
 function goTab(name,btn){Array.from($('navtabs').children).forEach(function(b){b.classList.toggle('on',b===btn);});var el=name==='deck'?$('deckTop'):$('lower');if(name==='extend')sideTab('ext');if(name==='fx')sideTab('fx');el.scrollIntoView({behavior:'smooth',block:'start'});}

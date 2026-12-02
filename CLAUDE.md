@@ -495,7 +495,13 @@ The shared `player` object follows the same iOS rule as the other pages: set
 `playing=false` and null `onended` **before** `stop()`.
 
 8. **Mobile landing.** Phones (and small tablets in portrait: `innerWidth<=760`, or
-   short side ≤ 820 px with a coarse pointer) get `#mob` instead of the deck: an
+   short side ≤ 820 px with a coarse pointer) get `#mob` instead of the deck, a
+   landing page in the 2 Points Sound house style (copilotmix.com / MirrorVox:
+   navy `#05080d`, Inter, mono blue eyebrows, white pill buttons, thin-line
+   step cards; its tokens live on `#mob`, separate from the deck's greys). The
+   product shot is `extendo-deck.jpg` in the repo root (regenerate from a built
+   track at 1400×2 and `ffmpeg -vf scale=1600:-1`; the hosted artifact copy
+   publishes it as a supporting file). An
    inline script right after `<body>` sets `html.mob` before first paint, the
    overlay sits above the app (the deck still initialises underneath, the tour
    is skipped). The form posts the email to `/systeme/contact` twice
