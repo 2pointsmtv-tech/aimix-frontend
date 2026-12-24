@@ -83,6 +83,10 @@ depends on:
 - `GET  /spotify/search?q=` — returns `{name, artist, image, energy, valence,
   danceability, acousticness, loudness}`.
 - `POST /systeme/contact` — adds the email as a lead to Systeme.io (CRM).
+- `POST /auth/handoff` — called by 2pointssound.com, not here: returns a
+  single-use sign-in token that arrives as `index.html#hs=<token>&he=<email>`.
+  The first script in `<head>` strips it from the URL; `initSB` trades it for a
+  session with `verifyOtp`.
 - `POST /claim-subscription` — links a subscription purchased-before-signup to
   the now-authenticated user.
 - `POST /cancel-subscription` — cancels via Stripe (needs Supabase access token).
@@ -318,8 +322,6 @@ timing-sensitive:
      search goes through the backend `/spotify/search`. The client-side token
      path just `alert`s and returns null.
    - `showSection(s){}` — empty stub still referenced by nav `onclick`.
-   - `SYSTEME` const in `index.html` — declared, unused (Systeme.io is called
-     via the backend `/systeme/contact`).
 9. **Artist avatar images load from GitHub raw URLs** (`raw.githubusercontent.com/
    2pointsmtv-tech/aimix-frontend/main/...`), not relative paths. Renaming or
    moving the PNGs, or changing the default branch, breaks the artist grid in
