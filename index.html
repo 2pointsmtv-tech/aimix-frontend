@@ -1635,13 +1635,13 @@ window.addEventListener('DOMContentLoaded', function(){
 // ── AIMIX AUTH UI ─────────────────────────────────────────────
 (function() {
   // Render the dropdown with known data
-  function renderAuthDD(user, plan, creditsLeft) {
+  function renderAuthDD(user, plan, creditsLeft, bundle) { // bundle = name of an every-tool plan, shown instead of "Pro"
     var dd = document.getElementById('authDD');
     var icon = document.getElementById('authBtnIcon');
     var txt = document.getElementById('authBtnText');
     if (!dd) return;
     if (user && user.email) {
-      var planLabel = plan === 'pro' ? 'Pro' : plan === 'none' ? 'No Plan' : 'Starter';
+      var planLabel = bundle ? bundle : plan === 'pro' ? 'Pro' : plan === 'none' ? 'No Plan' : 'Starter';
       var init = user.email[0].toUpperCase();
       icon.textContent = init;
       txt.textContent = user.email.split('@')[0];
@@ -1650,7 +1650,7 @@ window.addEventListener('DOMContentLoaded', function(){
         + '<div class="auth-user-avatar">' + init + '</div>'
         + '<div class="auth-user-info"><div class="auth-user-name">' + user.email.split('@')[0] + '</div>'
         + '<div class="auth-user-email">' + user.email + '</div></div></div>'
-        + '<div class="auth-plan-row"><span class="auth-plan-badge ' + plan + '">' + planLabel + ' Plan</span>'
+        + '<div class="auth-plan-row"><span class="auth-plan-badge ' + plan + '"' + (bundle ? ' style="letter-spacing:0;white-space:nowrap"' : '') + '>' + planLabel + (bundle ? '' : ' Plan') + '</span>'
         + '<div class="auth-credits-info"><div class="auth-credits-num">' + creditsLeft + '</div>'
         + '<div class="auth-credits-label">credits left</div></div></div>'
         + (plan === 'starter' && creditsLeft !== '∞' && creditsLeft <= 3 ? '<a class="auth-upgrade-btn" href="#" onclick="goStripe(&quot;pro&quot;);return false;" target="_blank">✦ Upgrade to Pro — $24.99/mo</a>' : '')
@@ -1658,7 +1658,7 @@ window.addEventListener('DOMContentLoaded', function(){
         + '<div class="auth-dd-divider"></div>'
         + '<div class="auth-menu-item" onclick="aimixShowAuthModal(this.dataset.tab);aimixCloseAuthDD()" data-tab="magic">✉️ Magic Link Sign In</div>'
         + '<div class="auth-menu-item" onclick="aimixShowAuthModal(this.dataset.tab);aimixCloseAuthDD()" data-tab="forgot">🔑 Forgot / Reset Email</div>'
-        + ((plan === 'starter' || plan === 'pro') ? '<div class="auth-menu-item" style="color:#ff5aac;" onclick="aimixOpenCancelModal(&quot;' + planLabel + ' Plan&quot;);aimixCloseAuthDD()">✕ Cancel Subscription</div>' : '')
+        + (bundle ? '<a class="auth-menu-item" style="color:inherit;text-decoration:none;" href="https://2pointssound.com/studio">⚙️ Manage in My Studio</a>' : (plan === 'starter' || plan === 'pro') ? '<div class="auth-menu-item" style="color:#ff5aac;" onclick="aimixOpenCancelModal(&quot;' + planLabel + ' Plan&quot;);aimixCloseAuthDD()">✕ Cancel Subscription</div>' : '')
         + '<div class="auth-dd-divider"></div>'
         + '<div class="auth-menu-item danger" onclick="aimixSignOut()">→ Sign Out</div>';
     } else {
@@ -1702,7 +1702,8 @@ window.addEventListener('DOMContentLoaded', function(){
         }
 
         var plan = subRes.data.plan;
-        if (plan === 'everything') plan = 'pro'; // Lifetime Studio Bundle = full AIMix
+        var isBundle = plan === 'everything';
+        if (isBundle) plan = 'pro'; // All-Access or Lifetime Studio = full AIMix
         var status = subRes.data.status;
 
         // Cancelled or inactive subscription
@@ -1713,7 +1714,12 @@ window.addEventListener('DOMContentLoaded', function(){
 
         if (plan === 'pro') {
           try { localStorage.setItem('aimix_sub', JSON.stringify({plan: 'pro', status: status, limit: 999, usage: 0})); } catch(e) {}
-          renderAuthDD(user, 'pro', '∞');
+          renderAuthDD(user, 'pro', '∞', isBundle ? 'All-Access' : '');
+          // the server knows All-Access from Lifetime Studio
+          if (isBundle) fetch(API + '/check-credit', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({user_id: user.id, app: 'copilot', tier2: true})})
+            .then(function(r) { return r.json(); })
+            .then(function(d) { if (d && d.plan_name) renderAuthDD(user, 'pro', '∞', d.plan_name); })
+            .catch(function() {});
         } else {
           // Fetch real usage count for starter
           sb.from('usage').select('id', { count: 'exact', head: true }).eq('user_id', user.id)
