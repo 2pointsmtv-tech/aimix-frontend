@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2 Points Sound — AI Studio</title>
+<script>
+/* Sign-in handoff from 2pointssound.com (#hs=token&he=email). Taken out of the
+   address bar before anything else (pixel included) can read it. */
+(function(){
+  var h=location.hash,t=/[#&]hs=([^&]+)/.exec(h),e=/[#&]he=([^&]+)/.exec(h);
+  if(!t)return;
+  try{window._handoff={t:decodeURIComponent(t[1]),e:e?decodeURIComponent(e[1]).toLowerCase():''};}catch(x){}
+  history.replaceState(null,'',location.pathname+location.search);
+})();
+</script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -1444,7 +1454,6 @@ window.addEventListener('DOMContentLoaded', function(){
 (function() {
   var SURL = 'https://auth.2pointsmusic.com';
   var SKEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJodWR1YWZha21heXdueGtsZnlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyNTQzNTMsImV4cCI6MjA5MjgzMDM1M30.TqBGHI6vXAj5WczqIfgc6irrsiCSt1d124mSuxDFjx4';
-  var SYSTEME = 'rnzkipes8urrxnsxo3ca70qr49f6gu7pt1f6bt54cwxbc2114bkfrwomu1onfuhn';
   var sb = null;
   var currentUser = null;
 
@@ -1458,9 +1467,18 @@ window.addEventListener('DOMContentLoaded', function(){
     
     // Check existing session
     sb.auth.getSession().then(function(res) {
-      if (res.data && res.data.session && res.data.session.user) {
-        handleUser(res.data.session.user);
+      var cur = res.data && res.data.session && res.data.session.user;
+      // Arriving from 2pointssound.com already signed in there: swap the single-use
+      // token for a session here. onAuthStateChange below does the rest.
+      var h = window._handoff; window._handoff = null;
+      if (h && (!cur || (h.e && (cur.email || '').toLowerCase() !== h.e &&
+          confirm("You're signed in to AIMix as " + cur.email + ". Switch to " + h.e + "?")))) {
+        sb.auth.verifyOtp({token_hash: h.t, type: 'magiclink'}).then(function(r) {
+          if (r.error) { console.log('[AIMIX] sign-in handoff failed:', r.error.message); if (cur) handleUser(cur); }
+        });
+        return;
       }
+      if (cur) handleUser(cur);
     });
 
     // Listen for auth changes (magic link clicks)
