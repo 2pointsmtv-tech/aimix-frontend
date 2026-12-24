@@ -1688,7 +1688,7 @@ window.addEventListener('DOMContentLoaded', function(){
         var status = subRes.data.status;
 
         // Cancelled or inactive subscription
-        if (status !== 'active') {
+        if (status !== 'active' && status !== 'trialing') { // 'trialing' = All-Access free trial
           renderAuthDD(user, plan, 0);
           return;
         }
