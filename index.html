@@ -40,8 +40,10 @@ window.fbRefreshMatching = function() {
   } catch(e) {}
 };
 // helper: mfb('Lead') or mfb('Purchase',{value:24.99,currency:'USD',content_name:'pro'})
-window.mfb=function(ev,data){try{if(window.fbq)fbq('track',ev,data||{});}catch(e){}};
+window.mfb=function(ev,data){try{if(window.fbq)fbq('track',ev,data||{});}catch(e){}try{if(ev==='InitiateCheckout'&&window.adClick)adClick();}catch(e){}};
+mfb('ViewContent',{content_name:'aimix',content_category:'aimix'});
 </script>
+<script src="/ads.js" defer></script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=524092666589747&ev=PageView&noscript=1"/></noscript>
 <!-- /Meta Pixel -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1982,52 +1984,28 @@ window.addEventListener('DOMContentLoaded', function(){
     document.addEventListener('DOMContentLoaded', initAuthUI);
   } else {
     initAuthUI();
+  }
 
-  // ── SHOW SIGN-IN PROMPT AFTER STRIPE PAYMENT ──
+  // ── AFTER STRIPE PAYMENT: say it worked; signed-out buyers also get the sign-in box ──
   if (window._justPaid) {
-    // ── Meta pixel: Purchase fires when user is redirected back from Stripe checkout success ──
-    // We dynamically read the actual plan from localStorage (set by auth flow) to send the
-    // correct purchase value. Falls back to averaged value if sub data hasn't loaded yet.
-    // Plan prices: starter=$9.99, pro=$24.99 monthly, pro_yearly=$224.99
-    function _firePurchase() {
-      var planValue = 14.99; // weighted-average fallback if we can't read the plan
-      var planName = 'aimix_post_checkout';
-      try {
-        var sub = JSON.parse(localStorage.getItem('aimix_sub') || '{}');
-        if (sub && sub.plan) {
-          var prices = { starter: 9.99, pro: 24.99, pro_yearly: 224.99 };
-          if (prices[sub.plan]) { planValue = prices[sub.plan]; }
-          planName = 'aimix_' + sub.plan;
-        }
-      } catch(e) {}
-      try { if (window.mfb) mfb('Purchase', { content_name: planName, content_category: 'aimix', value: planValue, currency: 'USD' }); } catch(e) {}
-    }
-    // Wait up to 4 seconds for auth/subscription to load before firing Purchase.
-    // This catches the actual plan instead of hardcoding $24.99 for everyone.
-    var _attempts = 0;
-    var _checkSub = setInterval(function() {
-      _attempts++;
-      var hasSub = false;
-      try { hasSub = !!(JSON.parse(localStorage.getItem('aimix_sub') || '{}').plan); } catch(e) {}
-      if (hasSub || _attempts >= 8) {
-        clearInterval(_checkSub);
-        _firePurchase();
-      }
-    }, 500);
+    // The Meta Purchase is sent by ads.js, with the same event id as the server's copy, so it counts once.
     // Remove paid param from URL without reload
     try { window.history.replaceState({}, '', window.location.pathname); } catch(e) {}
     // Wait a moment then show auth modal with success message
     setTimeout(function() {
+      var signedIn = false;
+      try { signedIn = !!(window._authUser || JSON.parse(localStorage.getItem('aimix_user') || 'null')); } catch(e) {}
       // Show a success banner
       var banner = document.createElement('div');
       banner.id = 'paidBanner';
       banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#00c853,#1de9b6);color:#fff;text-align:center;padding:14px 20px;font-size:15px;font-weight:700;letter-spacing:0.5px;';
       banner.innerHTML = "🎉 Payment confirmed! Sign in to access your account → <button onclick=\"aimixShowAuthModal();document.getElementById('paidBanner').remove();\" style=\"background:rgba(255,255,255,0.25);border:none;color:#fff;padding:6px 14px;border-radius:20px;cursor:pointer;font-weight:700;margin-left:10px;\">Sign In Now</button>";
+      if (signedIn) banner.textContent = "🎉 Payment confirmed! You're all set.";
       document.body.appendChild(banner);
+      if (signedIn) { setTimeout(function() { banner.remove(); }, 8000); return; }
       // Auto-open sign in modal after 1 second
       setTimeout(function() { aimixShowAuthModal(); }, 1000);
     }, 800);
-  }
   }
 })();
 // ─────────────────────────────────────────────────────────────

@@ -18,8 +18,9 @@ fbq('init','524092666589747', _advMatch);
 fbq('track','PageView');
 // helper: mfb('Purchase',{value:24.99,currency:'USD'},eventID) — eventID (the Stripe
 // session id) lets Meta dedupe this against the server-side CAPI Purchase
-window.mfb=function(ev,data,eid){try{if(window.fbq)fbq('track',ev,data||{},eid?{eventID:eid}:undefined);}catch(e){}};
+window.mfb=function(ev,data,eid){try{if(window.fbq)fbq('track',ev,data||{},eid?{eventID:eid}:undefined);}catch(e){}try{if(ev==='InitiateCheckout'&&window.adClick)adClick();}catch(e){}};
 </script>
+<script src="/ads.js" defer></script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=524092666589747&ev=PageView&noscript=1"/></noscript>
 <!-- /Meta Pixel -->
 
