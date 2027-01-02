@@ -108,7 +108,9 @@ longer than ~60s** — see the long comment in `processTrack`.
   **both** files. In `master.html`'s `loadSubscription`, the **same JWT is
   pasted literally four times** — if you rotate the key, grep for it.
 - **Auth methods:** Google OAuth (`signInWithOAuth`) and passwordless **magic
-  link** (`signInWithOtp`). No passwords.
+  link** (`signInWithOtp`). No passwords. Google blocks its sign-in inside the
+  Instagram/Facebook browsers, so there (`html.inapp`) the auth wall puts email
+  first. `googleLead()` sends one Meta Lead per brand-new Google account.
 - **Tables used from the client:**
   - `subscriptions` — columns `user_id`, `plan` (`starter`|`pro`|...),
     `status` (`active`|`canceled`|`past_due`|...).
